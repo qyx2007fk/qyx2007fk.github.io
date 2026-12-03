@@ -19,7 +19,7 @@
 | **游戏厅** | 已开门，三款小游戏在线 | 继续做新的小游戏 |
 | **照片墙** | 已开门，可以上传照片 | 随手拍的照片、想记住的瞬间 |
 | **工具间** | 准备中，先把位置留出来 | 格式转换、图片处理、日常小按钮…… |
-| **收藏柜** | 已开门，12 个常用工具 | 继续添书、音乐、图片和奇怪的小东西 |
+| **收藏柜** | 已开门，10 个常用工具 | 继续添书、音乐、图片和奇怪的小东西 |
 
 四个房间是**并列关系**，都挂在首页的「房间目录」里；想加第五类，照着 `.room-card` 再复制一张即可。
 
@@ -31,7 +31,7 @@
 
 ## 收藏柜里有什么
 
-从本机 Chrome（Google 书签同步）的「工具」收藏夹整理了 12 个网站，放在首页的收藏柜里。账号 / 后台类书签（DMIT、雨云、Tavily）统一换成了公开主页，带跟踪参数的链接也清理过。
+从本机 Chrome（Google 书签同步）的「工具」收藏夹整理了 10 个网站，放在首页的收藏柜里。账号 / 后台类书签（DMIT、雨云、Tavily）统一换成了公开主页，带跟踪参数的链接也清理过。
 
 | 网站 | 简介 | 链接 |
 | --- | --- | --- |
@@ -40,10 +40,8 @@
 | OpenRailwayMap | 基于 OpenStreetMap 的全球铁路地图，能看线路、信号和道岔 | <https://www.openrailwaymap.org/> |
 | 雨云 | 国内云服务器、虚拟主机和对象存储服务商 | <https://www.rainyun.com/> |
 | DPReview | 相机与摄影器材评测社区；收藏的是 2014 年全画幅横评 | <https://www.dpreview.com/reviews/high-end-full-frame-roundup> |
-| 麦软网 | 正版软件、教程与素材模板的交易平台 | <https://www.mairuan.com/> |
 | Flightradar24 | 实时航班追踪地图 | <https://www.flightradar24.com/> |
 | Tavily | 给 AI Agent 用的搜索 API | <https://tavily.com/> |
-| Get软件库 | 常用软件和资源整理站 | <https://getr.top/> |
 | Sony Alpha Blog | 索尼 Alpha 相机与镜头的长期测试和评测博客 | <https://sonyalpha.blog/> |
 | Audio Library | 免版权音乐素材库 | <https://www.audiolibrary.com.co/> |
 | Epidemic Sound | 订阅制免版权音乐和音效库 | <https://www.epidemicsound.com/> |
@@ -103,7 +101,7 @@ gallery/
    - 房间目录：游戏厅、照片墙、工具间、收藏柜四张并列卡片
    - 小游戏：三款游戏 + 「GAME 04 还在做」
    - 实用工具：空状态，预留工具墙
-   - 个人收藏：12 个常用工具卡片
+   - 个人收藏：10 个常用工具卡片
    - 关于：**网站简介** + 屋主 qyx
    - 敲门：GitHub + 复制本页链接
    - 彩蛋：依次敲 `qyx` 会下星星雨
@@ -147,7 +145,7 @@ python3 -m http.server 4173
 
 工具做好后，把 `#tools` 的 `.empty-room` 空状态整块换成工具卡片。
 
-收藏柜现在用的是 `.collection-grid` + `.collection-card`：复制一张卡片，改 `href`、`data-tone`（`cyan` / `yellow` / `pink` / `violet`）、缩写、标题、域名和简介即可；12 张是当前数量，增删后记得同步首屏和房间目录里的数字。
+收藏柜现在用的是 `.collection-grid` + `.collection-card`：复制一张卡片，改 `href`、`data-tone`（`cyan` / `yellow` / `pink` / `violet`）、缩写、标题、域名和简介即可；10 张是当前数量，增删后记得同步首屏和房间目录里的数字。
 
 ### 照片墙
 
