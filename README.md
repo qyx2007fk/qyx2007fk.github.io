@@ -16,10 +16,10 @@
 
 | 房间 | 现在 | 以后 |
 | --- | --- | --- |
-| **游戏厅** | 已开门，两款小游戏在线 | 继续做新的小游戏 |
+| **游戏厅** | 已开门，三款小游戏在线 | 继续做新的小游戏 |
 | **照片墙** | 已开门，可以上传照片 | 随手拍的照片、想记住的瞬间 |
 | **工具间** | 准备中，先把位置留出来 | 格式转换、图片处理、日常小按钮…… |
-| **收藏柜** | 准备中，第一格还空着 | 书、音乐、网站、图片、奇怪的小东西 |
+| **收藏柜** | 已开门，12 个常用工具 | 继续添书、音乐、图片和奇怪的小东西 |
 
 四个房间是**并列关系**，都挂在首页的「房间目录」里；想加第五类，照着 `.room-card` 再复制一张即可。
 
@@ -27,6 +27,26 @@
 
 - 零号实验区 · LAB ZERO：<https://qyx2007fk.github.io/lab-zero/>
 - 卡通大乱斗 · TOON BLASTER（你说的 blast）：<https://qyx2007fk.github.io/toon-blaster/>
+- 东京漫步 · TOKYO STROLL：<https://qyx2007fk.github.io/tokyo-stroll/>
+
+## 收藏柜里有什么
+
+从本机 Chrome（Google 书签同步）的「工具」收藏夹整理了 12 个网站，放在首页的收藏柜里。账号 / 后台类书签（DMIT、雨云、Tavily）统一换成了公开主页，带跟踪参数的链接也清理过。
+
+| 网站 | 简介 | 链接 |
+| --- | --- | --- |
+| DMIT | VPS 云主机服务商，提供美国、日本、香港等机房 | <https://www.dmit.io/> |
+| APKMirror | Android APK 下载站，版本和签名都比较齐全 | <https://www.apkmirror.com/> |
+| OpenRailwayMap | 基于 OpenStreetMap 的全球铁路地图，能看线路、信号和道岔 | <https://www.openrailwaymap.org/> |
+| 雨云 | 国内云服务器、虚拟主机和对象存储服务商 | <https://www.rainyun.com/> |
+| DPReview | 相机与摄影器材评测社区；收藏的是 2014 年全画幅横评 | <https://www.dpreview.com/reviews/high-end-full-frame-roundup> |
+| 麦软网 | 正版软件、教程与素材模板的交易平台 | <https://www.mairuan.com/> |
+| Flightradar24 | 实时航班追踪地图 | <https://www.flightradar24.com/> |
+| Tavily | 给 AI Agent 用的搜索 API | <https://tavily.com/> |
+| Get软件库 | 常用软件和资源整理站 | <https://getr.top/> |
+| Sony Alpha Blog | 索尼 Alpha 相机与镜头的长期测试和评测博客 | <https://sonyalpha.blog/> |
+| Audio Library | 免版权音乐素材库 | <https://www.audiolibrary.com.co/> |
+| Epidemic Sound | 订阅制免版权音乐和音效库 | <https://www.epidemicsound.com/> |
 
 ## 照片墙怎么用
 
@@ -81,9 +101,9 @@ gallery/
 1. **首页 `index.html`**
    - 首屏：屋名 + 两张游戏拍立得 + 开灯 / 关灯
    - 房间目录：游戏厅、照片墙、工具间、收藏柜四张并列卡片
-   - 小游戏：两款游戏 + 「GAME 03 还在做」
+   - 小游戏：三款游戏 + 「GAME 04 还在做」
    - 实用工具：空状态，预留工具墙
-   - 个人收藏：空状态，预留收藏柜
+   - 个人收藏：12 个常用工具卡片
    - 关于：**网站简介** + 屋主 qyx
    - 敲门：GitHub + 复制本页链接
    - 彩蛋：依次敲 `qyx` 会下星星雨
@@ -107,11 +127,11 @@ python3 -m http.server 4173
 | 想改的内容 | 去哪里改 |
 | --- | --- |
 | **网站简介** | `index.html` 搜索「网站简介」，改 `blockquote` 里那两段 `<p>` |
-| 两个游戏的链接、卡片文案 | `index.html`（搜索 `qyx2007fk.github.io`） |
+| 三个游戏的链接、卡片文案 | `index.html`（搜索 `qyx2007fk.github.io`） |
 | 照片墙标题、介绍 | `gallery.html` |
 | 上传页说明、token 帮助 | `upload.html` |
 | 房间目录的标题、介绍 | `index.html` 的 `#rooms` 区域 |
-| 工具间 / 收藏柜的空状态 | `index.html` 的 `#tools` / `#collection` 区域 |
+| 收藏柜卡片 / 工具间空状态 | `index.html` 的 `#collection` / `#tools` 区域 |
 | 配色、字号、间距 | `styles.css` / `gallery.css` 顶部的变量 |
 | 星空、倾斜、彩蛋等交互 | `app.js`；照片墙逻辑在 `gallery.js` / `upload.js` |
 | 游戏截图 | 替换 `assets/*.webp`，保持 1200×750（16:10） |
@@ -121,11 +141,13 @@ python3 -m http.server 4173
 
 ### 加一款新游戏
 
-复制小游戏区里任意一张 `.game-card`，改链接、截图、`alt`、标题、描述和标签；再把「房间目录」里游戏厅的「2 款已上线」改成实际数量。
+复制小游戏区里任意一张 `.game-card`，改链接、截图、`alt`、标题、描述和标签；再把「房间目录」里游戏厅的「3 款已上线」和首屏的「3 款游戏」改成实际数量，并顺延「GAME 04」的编号。
 
 ### 工具 / 收藏有内容了
 
-把对应的 `.empty-room` 空状态整块换成一个或多个内容卡片。工具建议保留 `#tools` 的标题，收藏建议保留「收藏柜、一个格子放一件」的说法。不确定排版就直接把素材丢给我。
+工具做好后，把 `#tools` 的 `.empty-room` 空状态整块换成工具卡片。
+
+收藏柜现在用的是 `.collection-grid` + `.collection-card`：复制一张卡片，改 `href`、`data-tone`（`cyan` / `yellow` / `pink` / `violet`）、缩写、标题、域名和简介即可；12 张是当前数量，增删后记得同步首屏和房间目录里的数字。
 
 ### 照片墙
 
@@ -174,6 +196,7 @@ qyx-wonder-room/
     ├── lab-zero.webp
     ├── lab-zero-boss.webp
     ├── toon-blaster.webp
+    ├── tokyo.webp
     ├── zcool-subset.woff2
     ├── fredoka-latin.woff2
     ├── og-cover.png
@@ -182,7 +205,7 @@ qyx-wonder-room/
 
 ## 素材与字体
 
-- 游戏截图来自 qyx 自己的《零号实验区》与《卡通大乱斗》，已压缩为 WebP。
+- 游戏截图来自 qyx 自己的《零号实验区》《卡通大乱斗》，以及《东京漫步》线上标题画面，已压缩为 WebP。
 - 中文标题字体：[站酷快乐体 ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe)，SIL Open Font License 1.1。
 - 拉丁字母与数字：[Fredoka](https://fonts.google.com/specimen/Fredoka)，SIL Open Font License 1.1。
 - 字体均已本地化并按页面用字做了子集裁剪，不依赖任何外部 CDN。
